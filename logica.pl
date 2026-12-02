@@ -26,9 +26,10 @@ error_fila(Numero, Mensaje) :-
 
 registrar_fila(Numero, Fila) :-
     (   Fila = row(NombreCSV, DiaCSV, InicioCSV, FinCSV),
-        maplist(normalize_space, [atom(Nombre), atom(DiaTexto),
-                                  atom(InicioTexto), atom(FinTexto)],
-                                 [NombreCSV, DiaCSV, InicioCSV, FinCSV]),
+                normalize_space(atom(Nombre), NombreCSV),
+        normalize_space(atom(DiaTexto), DiaCSV),
+        normalize_space(atom(InicioTexto), InicioCSV),
+        normalize_space(atom(FinTexto), FinCSV),
         \+ memberchk('', [Nombre, DiaTexto, InicioTexto, FinTexto])
     ->  true
     ;   error_fila(Numero, 'Se requieren cuatro campos: integrante, dia, inicio y fin.')
